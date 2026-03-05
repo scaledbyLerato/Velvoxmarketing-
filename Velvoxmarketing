@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Velvox Marketing | Lead Generation for Plumbers & HVAC</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cyan: #00F5FF;
+  --cyan-dim: rgba(0,245,255,0.12);
+  --cyan-line: rgba(0,245,255,0.18);
+  --black: #080808;
+  --black2: #0E0E0E;
+  --black3: #141414;
+  --white: #FFFFFF;
+  --gray: #888888;
+  --gray2: #555555;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+background:var(–black);
+color:var(–white);
+font-family:‘Barlow’,sans-serif;
+overflow-x:hidden;
+}
+
+/* CURSOR */
+.cur{width:8px;height:8px;background:var(–cyan);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transition:transform 0.1s;}
+.cur-ring{width:32px;height:32px;border:1px solid rgba(0,245,255,0.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;}
+
+/* NAV */
+nav{
+position:fixed;top:0;left:0;right:0;z-index:100;
+padding:22px 56px;
+display:flex;align-items:center;justify-content:space-between;
+border-bottom:1px solid transparent;
+transition:background 0.4s, border-color 0.4s;
+}
+nav.scrolled{background:rgba(8,8,8,0.96);border-color:var(–cyan-line);backdrop-filter:blur(12px);}
+.nav-logo{
+font-family:‘Syne’,sans-serif;font-weight:800;font-size:20px;
+letter-spacing:3px;color:var(–white);text-decoration:none;
+display:flex;align-items:center;gap:10px;
+}
+.nav-logo-icon{
+width:28px;height:28px;
+}
+.nav-logo span{color:var(–cyan);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{color:var(–gray);font-size:13px;text-decoration:none;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;transition:color 0.3s;}
+.nav-links a:hover{color:var(–white);}
+.nav-cta{
+background:var(–cyan);color:var(–black)!important;
+padding:11px 26px!important;font-weight:700!important;
+font-family:‘Syne’,sans-serif;letter-spacing:0.5px!important;
+transition:all 0.3s!important;text-transform:uppercase!important;font-size:12px!important;
+}
+.nav-cta:hover{box-shadow:0 0 24px rgba(0,245,255,0.5);transform:translateY(-1px);}
+
+/* HERO */
+#hero{
+min-height:100vh;
+display:flex;flex-direction:column;justify-content:center;
+padding:140px 56px 100px;
+position:relative;overflow:hidden;
+}
+.hero-noise{
+position:absolute;inset:0;
+background-image:url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.03’/%3E%3C/svg%3E”);
+pointer-events:none;opacity:0.4;
+}
+.hero-glow{
+position:absolute;top:-200px;right:-200px;
+width:700px;height:700px;border-radius:50%;
+background:radial-gradient(circle,rgba(0,245,255,0.07) 0%,transparent 65%);
+pointer-events:none;
+}
+.hero-glow2{
+position:absolute;bottom:-100px;left:5%;
+width:500px;height:500px;border-radius:50%;
+background:radial-gradient(circle,rgba(0,245,255,0.04) 0%,transparent 65%);
+pointer-events:none;
+}
+
+/* Floating pills like Calota */
+.float-pill{
+position:absolute;
+background:var(–white);color:var(–black);
+font-family:‘Syne’,sans-serif;font-weight:700;font-size:13px;
+padding:10px 20px;border-radius:100px;
+animation:floatPill 4s ease-in-out infinite;
+cursor:default;user-select:none;
+box-shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+.float-pill:nth-child(2){animation-delay:-1.5s;}
+.float-pill:nth-child(3){animation-delay:-3s;}
+.pill-1{top:22%;right:18%;transform:rotate(-8deg);}
+.pill-2{top:38%;right:8%;transform:rotate(5deg);}
+.pill-3{top:60%;right:22%;transform:rotate(-4deg);}
+
+.hero-eyebrow{
+font-size:11px;letter-spacing:4px;text-transform:uppercase;
+color:var(–cyan);font-weight:600;margin-bottom:28px;
+display:flex;align-items:center;gap:12px;
+opacity:0;animation:fadeUp 0.7s forwards 0.2s;
+}
+.hero-eyebrow::before{content:’’;width:32px;height:1px;background:var(–cyan);}
+
+.hero-h1{
+font-family:‘Syne’,sans-serif;
+font-size:clamp(64px,9vw,130px);
+font-weight:800;line-height:0.92;
+letter-spacing:-4px;
+max-width:820px;
+opacity:0;animation:fadeUp 0.8s forwards 0.35s;
+}
+.hero-h1 .cyan{color:var(–cyan);text-shadow:0 0 40px rgba(0,245,255,0.3);}
+.hero-h1 .stroke{
+-webkit-text-stroke:2px rgba(255,255,255,0.2);
+color:transparent;
+}
+
+.hero-body{
+margin-top:36px;font-size:17px;color:var(–gray);
+max-width:480px;line-height:1.75;
+opacity:0;animation:fadeUp 0.8s forwards 0.5s;
+}
+
+.hero-markets{
+display:flex;gap:12px;margin-top:28px;
+opacity:0;animation:fadeUp 0.8s forwards 0.65s;
+}
+.mkt{
+border:1px solid var(–cyan-line);
+background:var(–cyan-dim);
+padding:7px 18px;border-radius:100px;
+font-size:13px;color:var(–cyan);
+display:flex;align-items:center;gap:8px;font-weight:500;
+}
+
+.hero-ctas{
+display:flex;gap:20px;align-items:center;margin-top:48px;
+opacity:0;animation:fadeUp 0.8s forwards 0.8s;
+}
+.btn-main{
+background:var(–cyan);color:var(–black);
+text-decoration:none;padding:17px 40px;
+font-family:‘Syne’,sans-serif;font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;
+transition:all 0.3s;display:inline-block;
+clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+.btn-main:hover{box-shadow:0 0 40px rgba(0,245,255,0.45);transform:translateY(-2px);}
+.btn-sec{
+color:var(–gray);text-decoration:none;font-size:13px;
+letter-spacing:1px;display:flex;align-items:center;gap:8px;
+text-transform:uppercase;transition:color 0.3s;
+}
+.btn-sec:hover{color:var(–white);}
+.btn-sec-arr{
+width:36px;height:36px;border:1px solid var(–cyan-line);
+display:flex;align-items:center;justify-content:center;
+transition:border-color 0.3s,transform 0.3s;font-size:18px;
+}
+.btn-sec:hover .btn-sec-arr{border-color:var(–cyan);transform:translateY(4px);}
+
+.hero-stats{
+display:flex;gap:56px;margin-top:88px;
+padding-top:40px;border-top:1px solid rgba(255,255,255,0.06);
+opacity:0;animation:fadeUp 0.8s forwards 1s;
+}
+.st-num{
+font-family:‘Syne’,sans-serif;font-size:48px;font-weight:800;
+color:var(–white);line-height:1;
+}
+.st-num em{color:var(–cyan);font-style:normal;}
+.st-lab{color:var(–gray2);font-size:12px;margin-top:6px;letter-spacing:1px;text-transform:uppercase;}
+
+/* TICKER */
+.ticker{
+background:var(–cyan);
+padding:14px 0;overflow:hidden;
+}
+.ticker-inner{
+display:flex;gap:0;width:max-content;
+animation:tickAnim 20s linear infinite;
+}
+.ticker-item{
+display:flex;align-items:center;gap:0;
+font-family:‘Syne’,sans-serif;font-size:13px;
+font-weight:700;letter-spacing:2px;text-transform:uppercase;
+color:var(–black);white-space:nowrap;padding:0 32px;
+}
+.ticker-sep{opacity:0.3;margin:0 4px;}
+
+/* SECTIONS */
+section{padding:120px 56px;}
+.s-tag{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(–cyan);font-weight:600;margin-bottom:20px;}
+.s-h2{
+font-family:‘Syne’,sans-serif;
+font-size:clamp(40px,5vw,70px);
+font-weight:800;line-height:1.0;letter-spacing:-2px;
+}
+
+/* HOW */
+#how{background:var(–black2);}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:72px;border:1px solid rgba(255,255,255,0.05);}
+.step{
+padding:50px 40px;border-right:1px solid rgba(255,255,255,0.05);
+position:relative;overflow:hidden;transition:background 0.3s;
+}
+.step:last-child{border-right:none;}
+.step::after{
+content:’’;position:absolute;top:0;left:0;right:0;height:3px;
+background:var(–cyan);transform:scaleX(0);transform-origin:left;
+transition:transform 0.4s ease;
+}
+.step:hover{background:rgba(0,245,255,0.03);}
+.step:hover::after{transform:scaleX(1);}
+.step-n{
+font-family:‘Syne’,sans-serif;font-size:80px;font-weight:800;
+color:rgba(0,245,255,0.06);line-height:1;margin-bottom:28px;
+}
+.step-t{font-family:‘Syne’,sans-serif;font-size:22px;font-weight:700;margin-bottom:14px;}
+.step-b{color:var(–gray);font-size:15px;line-height:1.75;}
+
+/* NICHES */
+#niches{background:var(–black);}
+.niches{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:72px;}
+.niche{
+background:var(–black2);padding:56px 48px;
+position:relative;overflow:hidden;
+border:1px solid rgba(255,255,255,0.04);
+transition:border-color 0.4s,transform 0.4s;
+}
+.niche:hover{border-color:var(–cyan);transform:translateY(-4px);}
+.niche-glow{
+position:absolute;top:-80px;right:-80px;
+width:280px;height:280px;border-radius:50%;
+background:radial-gradient(circle,rgba(0,245,255,0.07) 0%,transparent 65%);
+pointer-events:none;opacity:0;transition:opacity 0.4s;
+}
+.niche:hover .niche-glow{opacity:1;}
+.niche-emoji{font-size:44px;margin-bottom:24px;display:block;}
+.niche-t{font-family:‘Syne’,sans-serif;font-size:36px;font-weight:800;margin-bottom:8px;}
+.niche-s{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(–cyan);margin-bottom:20px;}
+.niche-b{color:var(–gray);font-size:15px;line-height:1.75;margin-bottom:28px;}
+.niche-jobs{display:flex;flex-wrap:wrap;gap:8px;}
+.job-tag{
+border:1px solid rgba(0,245,255,0.2);
+background:var(–cyan-dim);
+color:var(–cyan);font-size:12px;padding:6px 14px;
+letter-spacing:0.5px;
+}
+
+/* COMPARE */
+#compare{background:var(–black2);}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:72px;}
+.cmp{border:1px solid rgba(255,255,255,0.05);}
+.cmp-head{
+padding:22px 32px;
+font-family:‘Syne’,sans-serif;font-size:14px;font-weight:700;
+letter-spacing:1.5px;text-transform:uppercase;
+}
+.cmp-head.bad{background:rgba(255,255,255,0.03);color:var(–gray2);}
+.cmp-head.good{background:var(–cyan);color:var(–black);}
+.cmp-row{
+padding:15px 32px;
+border-bottom:1px solid rgba(255,255,255,0.04);
+font-size:14px;color:var(–gray);
+display:flex;align-items:center;gap:12px;
+}
+.cmp-row:last-child{border-bottom:none;}
+.cmp-row.g{color:var(–white);}
+.cmp-row.g:hover{background:rgba(0,245,255,0.04);}
+.cmp-ic{font-size:14px;flex-shrink:0;width:18px;}
+
+/* PRICING */
+#pricing{background:var(–black);}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:72px;}
+.pc{
+background:var(–black2);padding:52px;
+border:1px solid rgba(255,255,255,0.04);
+position:relative;transition:border-color 0.3s,transform 0.3s;
+}
+.pc:hover{transform:translateY(-4px);border-color:rgba(0,245,255,0.3);}
+.pc.hot{border-color:var(–cyan);}
+.pc-badge{
+position:absolute;top:0;right:0;
+background:var(–cyan);color:var(–black);
+font-family:‘Syne’,sans-serif;font-size:10px;font-weight:800;
+letter-spacing:2px;text-transform:uppercase;padding:8px 18px;
+}
+.pc-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(–cyan);margin-bottom:14px;}
+.pc-name{font-family:‘Syne’,sans-serif;font-size:28px;font-weight:800;margin-bottom:10px;}
+.pc-desc{color:var(–gray);font-size:14px;line-height:1.65;margin-bottom:36px;}
+.pc-price{
+font-family:‘Syne’,sans-serif;font-size:72px;font-weight:800;
+line-height:1;margin-bottom:4px;
+color:var(–white);
+}
+.pc-price sup{font-size:32px;vertical-align:top;margin-top:12px;margin-right:2px;color:var(–cyan);}
+.pc-per{color:var(–gray);font-size:13px;margin-bottom:40px;}
+.pc-feats{list-style:none;display:flex;flex-direction:column;gap:13px;margin-bottom:44px;}
+.pc-feats li{font-size:14px;color:var(–gray);display:flex;align-items:center;gap:10px;}
+.pc-feats li::before{content:‘→’;color:var(–cyan);font-size:12px;}
+.pc-btn{
+display:block;text-align:center;text-decoration:none;
+font-family:‘Syne’,sans-serif;font-weight:800;font-size:12px;
+letter-spacing:1.5px;text-transform:uppercase;padding:15px 28px;
+transition:all 0.3s;
+clip-path:polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.pc-btn.out{border:1px solid rgba(0,245,255,0.3);color:var(–white);}
+.pc-btn.out:hover{background:var(–cyan-dim);border-color:var(–cyan);}
+.pc-btn.fill{background:var(–cyan);color:var(–black);}
+.pc-btn.fill:hover{box-shadow:0 0 32px rgba(0,245,255,0.4);}
+
+.roi-bar{
+margin-top:24px;padding:28px 40px;
+border:1px solid var(–cyan-line);background:var(–cyan-dim);
+display:flex;justify-content:space-between;align-items:center;
+}
+.roi-l{font-family:‘Syne’,sans-serif;font-size:22px;font-weight:800;}
+.roi-r{color:var(–cyan);font-size:14px;font-weight:600;max-width:340px;text-align:right;line-height:1.5;}
+
+/* PROCESS */
+#process{background:var(–black2);}
+.proc-list{margin-top:72px;}
+.proc-item{
+display:grid;grid-template-columns:100px 1fr;gap:40px;
+padding:44px 0;border-bottom:1px solid rgba(255,255,255,0.05);
+align-items:start;transition:padding-left 0.35s;
+}
+.proc-item:hover{padding-left:16px;}
+.proc-item:last-child{border-bottom:none;}
+.proc-n{font-family:‘Syne’,sans-serif;font-size:56px;font-weight:800;color:rgba(0,245,255,0.12);line-height:1;}
+.proc-t{font-family:‘Syne’,sans-serif;font-size:24px;font-weight:700;margin-bottom:12px;}
+.proc-b{color:var(–gray);font-size:15px;line-height:1.75;max-width:620px;}
+
+/* FAQ */
+#faq{background:var(–black);}
+.faq{max-width:820px;margin-top:72px;}
+.fq{border-bottom:1px solid rgba(255,255,255,0.06);}
+.fq-q{
+padding:26px 0;
+display:flex;justify-content:space-between;align-items:center;
+cursor:pointer;
+font-family:‘Syne’,sans-serif;font-size:19px;font-weight:700;
+transition:color 0.3s;
+}
+.fq-q:hover{color:var(–cyan);}
+.fq-ic{
+width:34px;height:34px;border:1px solid rgba(0,245,255,0.25);
+display:flex;align-items:center;justify-content:center;
+font-size:20px;flex-shrink:0;color:var(–cyan);
+transition:transform 0.3s,background 0.3s;
+}
+.fq.open .fq-ic{transform:rotate(45deg);background:var(–cyan-dim);}
+.fq-a{
+max-height:0;overflow:hidden;
+transition:max-height 0.4s ease,padding 0.3s;
+color:var(–gray);font-size:15px;line-height:1.8;
+}
+.fq.open .fq-a{max-height:300px;padding-bottom:28px;}
+
+/* BIG CTA */
+#cta{
+background:var(–black);
+text-align:center;padding:140px 56px;
+position:relative;overflow:hidden;
+}
+#cta::before{
+content:’’;position:absolute;inset:0;
+background:radial-gradient(ellipse at 50% 0%,rgba(0,245,255,0.1) 0%,transparent 55%);
+pointer-events:none;
+}
+.cta-kicker{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(–cyan);margin-bottom:24px;}
+.cta-h{
+font-family:‘Syne’,sans-serif;
+font-size:clamp(52px,8vw,110px);
+font-weight:800;line-height:0.92;letter-spacing:-4px;
+margin-bottom:28px;position:relative;
+}
+.cta-h .cyan{color:var(–cyan);text-shadow:0 0 60px rgba(0,245,255,0.35);}
+.cta-sub{color:var(–gray);font-size:17px;max-width:460px;margin:0 auto 52px;line-height:1.7;}
+.cta-email{color:var(–gray2);font-size:13px;margin-top:28px;letter-spacing:1px;}
+.cta-email a{color:var(–cyan);text-decoration:none;}
+
+/* FOOTER */
+footer{
+background:var(–black2);
+border-top:1px solid rgba(255,255,255,0.05);
+padding:48px 56px;
+display:flex;justify-content:space-between;align-items:center;
+}
+.f-logo{
+font-family:‘Syne’,sans-serif;font-size:18px;font-weight:800;
+letter-spacing:3px;color:var(–white);
+}
+.f-logo span{color:var(–cyan);}
+.f-copy{color:var(–gray2);font-size:12px;}
+.f-links{display:flex;gap:28px;}
+.f-links a{color:var(–gray2);font-size:12px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color 0.3s;}
+.f-links a:hover{color:var(–cyan);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+@keyframes tickAnim{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes floatPill{0%,100%{transform:translateY(0) rotate(-8deg);}50%{transform:translateY(-10px) rotate(-8deg);}}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.75s ease,transform 0.75s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}.d4{transition-delay:0.4s;}
+
+@media(max-width:768px){
+nav{padding:18px 24px;}
+.nav-links{display:none;}
+#hero,section{padding:80px 24px;}
+.hero-h1{letter-spacing:-2px;}
+.hero-stats{flex-direction:column;gap:28px;}
+.steps,.niches,.compare,.prices{grid-template-columns:1fr;}
+.step{border-right:none;border-bottom:1px solid rgba(255,255,255,0.05);}
+footer{flex-direction:column;gap:20px;text-align:center;}
+.float-pill{display:none;}
+.roi-bar{flex-direction:column;gap:12px;text-align:center;}
+.roi-r{text-align:center;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- NAV -->
+
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 28 28" fill="none">
+      <polygon points="0,0 8,0 14,20 20,0 28,0 14,28" fill="#00F5FF"/>
+      <polygon points="14,4 18,4 15,13 19,13 11,26 13,15 9,15" fill="#080808"/>
+    </svg>
+    VELV<span>OX</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">Process</a></li>
+    <li><a href="#niches">Niches</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#cta" class="nav-cta">Free Audit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <!-- Floating pills -->
+
+  <div class="float-pill pill-1">🔧 Plumbers</div>
+  <div class="float-pill pill-2">❄️ HVAC</div>
+  <div class="float-pill pill-3">📞 Exclusive Leads</div>
+
+  <div class="hero-eyebrow">Lead Generation Specialists</div>
+
+  <h1 class="hero-h1">
+    More calls.<br/>
+    More jobs.<br/>
+    <span class="cyan">More money.</span>
+  </h1>
+
+  <p class="hero-body">We build exclusive lead systems for plumbers and HVAC companies across the UK and US. Your phone rings. You close. We handle the rest.</p>
+
+  <div class="hero-markets">
+    <div class="mkt">🇬🇧 United Kingdom</div>
+    <div class="mkt">🇺🇸 United States</div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="#cta" class="btn-main">Get My Free Lead Audit</a>
+    <a href="#how" class="btn-sec"><span class="btn-sec-arr">↓</span> See how it works</a>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="st-num">100<em>%</em></div>
+      <div class="st-lab">Exclusive leads</div>
+    </div>
+    <div>
+      <div class="st-num">48<em>hr</em></div>
+      <div class="st-lab">To go live</div>
+    </div>
+    <div>
+      <div class="st-num">£<em>0</em></div>
+      <div class="st-lab">Lock-in contracts</div>
+    </div>
+    <div>
+      <div class="st-num">2<em> niches</em></div>
+      <div class="st-lab">We only serve</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-item">Plumbers <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">HVAC Companies <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">UK Market <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">US Market <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Exclusive Leads Only <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Cancel Anytime <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Live In 48 Hours <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">No Shared Leads <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Plumbers <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">HVAC Companies <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">UK Market <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">US Market <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Exclusive Leads Only <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Cancel Anytime <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">Live In 48 Hours <span class="ticker-sep">✦</span></div>
+    <div class="ticker-item">No Shared Leads <span class="ticker-sep">✦</span></div>
+  </div>
+</div>
+
+<!-- HOW -->
+
+<section id="how">
+  <div class="s-tag reveal">The Process</div>
+  <h2 class="s-h2 reveal d1">Three steps.<br/>One outcome.</h2>
+  <div class="steps">
+    <div class="step reveal d1">
+      <div class="step-n">01</div>
+      <div class="step-t">Free Lead Audit</div>
+      <p class="step-b">We analyse your area, your local competition, and real search demand. You'll know exactly what's possible before spending anything.</p>
+    </div>
+    <div class="step reveal d2">
+      <div class="step-n">02</div>
+      <div class="step-t">We Build Your System</div>
+      <p class="step-b">A lead pipeline built exclusively for your service area — targeting homeowners actively searching for your services right now.</p>
+    </div>
+    <div class="step reveal d3">
+      <div class="step-n">03</div>
+      <div class="step-t">Leads Hit Your Phone</div>
+      <p class="step-b">Real names, real numbers, real jobs. You call, quote, and close. We run everything in the background and optimise monthly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NICHES -->
+
+<section id="niches">
+  <div class="s-tag reveal">Who We Serve</div>
+  <h2 class="s-h2 reveal d1">Two niches.<br/>That's it.</h2>
+  <div class="niches">
+    <div class="niche reveal d1">
+      <div class="niche-glow"></div>
+      <span class="niche-emoji">🔧</span>
+      <div class="niche-t">Plumbers</div>
+      <div class="niche-s">UK & US Markets</div>
+      <p class="niche-b">We target homeowners with urgent plumbing needs — burst pipes, boiler issues, bathroom fits, emergency callouts. High-intent, ready to book.</p>
+      <div class="niche-jobs">
+        <span class="job-tag">Emergency Callouts</span>
+        <span class="job-tag">Boiler Repair</span>
+        <span class="job-tag">Bathroom Installs</span>
+        <span class="job-tag">Blocked Drains</span>
+        <span class="job-tag">Leak Repairs</span>
+        <span class="job-tag">Commercial Plumbing</span>
+      </div>
+    </div>
+    <div class="niche reveal d2">
+      <div class="niche-glow"></div>
+      <span class="niche-emoji">❄️</span>
+      <div class="niche-t">HVAC</div>
+      <div class="niche-s">UK & US Markets</div>
+      <p class="niche-b">Summer AC installs to winter heating emergencies — we put you in front of the people who need you most, exactly when they need you.</p>
+      <div class="niche-jobs">
+        <span class="job-tag">AC Installation</span>
+        <span class="job-tag">Heating Replacement</span>
+        <span class="job-tag">Emergency Breakdowns</span>
+        <span class="job-tag">Commercial HVAC</span>
+        <span class="job-tag">Service Agreements</span>
+        <span class="job-tag">Heat Pump Installs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+
+<section id="compare">
+  <div class="s-tag reveal">Why Velvox</div>
+  <h2 class="s-h2 reveal d1">Not all leads<br/>are equal.</h2>
+  <div class="compare">
+    <div class="cmp reveal d1">
+      <div class="cmp-head bad">✗ &nbsp; Everyone Else</div>
+      <div class="cmp-row"><span class="cmp-ic">—</span>Leads sold to 3–5 competitors at once</div>
+      <div class="cmp-row"><span class="cmp-ic">—</span>Generic targeting, wrong area</div>
+      <div class="cmp-row"><span class="cmp-ic">—</span>12-month lock-in contracts</div>
+      <div class="cmp-row"><span class="cmp-ic">—</span>No reporting, no visibility</div>
+      <div class="cmp-row"><span class="cmp-ic">—</span>Low-intent leads who ghost you</div>
+      <div class="cmp-row"><span class="cmp-ic">—</span>Works with anyone, no specialisation</div>
+      <div class="cmp-row"><span class="cmp-ic">—</span>Weeks to get started</div>
+    </div>
+    <div class="cmp reveal d2">
+      <div class="cmp-head good">✓ &nbsp; Velvox Marketing</div>
+      <div class="cmp-row g"><span class="cmp-ic">✓</span>100% exclusive — your leads only</div>
+      <div class="cmp-row g"><span class="cmp-ic">✓</span>Hyper-local, your exact service area</div>
+      <div class="cmp-row g"><span class="cmp-ic">✓</span>Cancel anytime — no contracts ever</div>
+      <div class="cmp-row g"><span class="cmp-ic">✓</span>Monthly performance reports</div>
+      <div class="cmp-row g"><span class="cmp-ic">✓</span>High-intent, ready-to-book enquiries</div>
+      <div class="cmp-row g"><span class="cmp-ic">✓</span>Plumbers & HVAC only — we're specialists</div>
+      <div class="cmp-row g"><span class="cmp-ic">✓</span>Live within 48 hours</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+
+<section id="pricing">
+  <div class="s-tag reveal">Pricing</div>
+  <h2 class="s-h2 reveal d1">No surprises.<br/>Ever.</h2>
+  <div class="prices">
+    <div class="pc reveal d1">
+      <div class="pc-tag">One-Time</div>
+      <div class="pc-name">Setup Fee</div>
+      <p class="pc-desc">We build your entire lead system from scratch. Area research, targeting, pipeline setup. Pay once and it's yours.</p>
+      <div class="pc-price"><sup>$</sup>500</div>
+      <div class="pc-per">one-time payment</div>
+      <ul class="pc-feats">
+        <li>Full area & competitor audit</li>
+        <li>Complete lead system build</li>
+        <li>Hyper-local targeting setup</li>
+        <li>Onboarding call included</li>
+        <li>Live within 48 hours</li>
+      </ul>
+      <a href="#cta" class="pc-btn out">Get Started</a>
+    </div>
+    <div class="pc hot reveal d2">
+      <div class="pc-badge">Most Popular</div>
+      <div class="pc-tag">Monthly</div>
+      <div class="pc-name">Lead Generation</div>
+      <p class="pc-desc">Consistent exclusive leads every month. We optimise continuously — results compound over time.</p>
+      <div class="pc-price"><sup>$</sup>500</div>
+      <div class="pc-per">per month — cancel anytime</div>
+      <ul class="pc-feats">
+        <li>Exclusive leads, your area only</li>
+        <li>10–30 qualified enquiries/month</li>
+        <li>Monthly performance reports</li>
+        <li>Ongoing campaign optimisation</li>
+        <li>Direct line to your account manager</li>
+        <li>No lock-in, cancel anytime</li>
+      </ul>
+      <a href="#cta" class="pc-btn fill">Book Free Audit First</a>
+    </div>
+  </div>
+  <div class="roi-bar reveal">
+    <div class="roi-l">Month 1 Total: $1,000</div>
+    <div class="roi-r">3 jobs at avg $300 = $900 revenue. We cost $500. If you close 5 jobs, you're already up. The maths is simple.</div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+
+<section id="process">
+  <div class="s-tag reveal">Your Journey</div>
+  <h2 class="s-h2 reveal d1">What happens<br/>after you book.</h2>
+  <div class="proc-list">
+    <div class="proc-item reveal">
+      <div class="proc-n">01</div>
+      <div>
+        <div class="proc-t">Free Lead Audit Call</div>
+        <p class="proc-b">20 minutes. We review your area, your competition, and the real search volume for your services. You'll leave knowing exactly what's possible — no pitch, no obligation.</p>
+      </div>
+    </div>
+    <div class="proc-item reveal">
+      <div class="proc-n">02</div>
+      <div>
+        <div class="proc-t">Onboarding & System Build</div>
+        <p class="proc-b">Once you're in, we get to work immediately. Your lead system is built, your area is locked in exclusively, and everything is configured. Live within 48 hours.</p>
+      </div>
+    </div>
+    <div class="proc-item reveal">
+      <div class="proc-n">03</div>
+      <div>
+        <div class="proc-t">Leads Start Coming In</div>
+        <p class="proc-b">Exclusive enquiries straight to your phone. Name, number, what they need. You call, quote, and close. We handle everything else.</p>
+      </div>
+    </div>
+    <div class="proc-item reveal">
+      <div class="proc-n">04</div>
+      <div>
+        <div class="proc-t">Monthly Review & Optimisation</div>
+        <p class="proc-b">Every month we go through your lead quality, volume, and conversion. We refine continuously — results get better over time, not worse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+
+<section id="faq">
+  <div class="s-tag reveal">FAQ</div>
+  <h2 class="s-h2 reveal d1">Questions.<br/>Answered.</h2>
+  <div class="faq reveal" style="margin-top:60px;">
+    <div class="fq">
+      <div class="fq-q">What makes your leads exclusive? <span class="fq-ic">+</span></div>
+      <div class="fq-a">Every lead we generate goes to you and only you — we never sell the same lead to multiple businesses. Unlike lead marketplaces, we build a dedicated pipeline for your business and lock your area so no competitor gets the same enquiries.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">How long until I see leads? <span class="fq-ic">+</span></div>
+      <div class="fq-a">Most clients start receiving enquiries within the first week. We're live within 48 hours of onboarding, and leads typically begin flowing within 3–7 days depending on your area and local competition level.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Do you work in both the UK and US? <span class="fq-ic">+</span></div>
+      <div class="fq-a">Yes — we operate across both markets. Whether you're a plumber in Manchester or an HVAC company in Texas, we build localised lead systems tailored to your specific area and audience.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">What if I'm not happy with lead quality? <span class="fq-ic">+</span></div>
+      <div class="fq-a">We review lead quality with you monthly and optimise continuously. There's no lock-in contract — if we're not delivering, you can cancel anytime. We'd rather earn your business every month than trap you in a deal.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">Do I need a website or existing marketing? <span class="fq-ic">+</span></div>
+      <div class="fq-a">No. We work with businesses at all stages — whether you have a full website or just a phone number. Our lead system works independently of your existing marketing setup.</div>
+    </div>
+    <div class="fq">
+      <div class="fq-q">What do the leads actually look like? <span class="fq-ic">+</span></div>
+      <div class="fq-a">You receive the lead's name, phone number, what service they need, and their location — direct to your phone or email within minutes of them enquiring. Ready to call immediately.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+
+<section id="cta">
+  <div class="cta-kicker reveal">No cost. No commitment.</div>
+  <h2 class="cta-h reveal d1">
+    Fill your<br/><span class="cyan">diary.</span>
+  </h2>
+  <p class="cta-sub reveal d2">Book a free 20-minute Lead Audit. We'll tell you exactly how many leads are available in your area — before you spend anything.</p>
+  <a href="https://cal.com" class="btn-main reveal d3" style="font-size:15px;padding:20px 52px;">Book My Free Audit →</a>
+  <div class="cta-email reveal d4">
+    Or email us directly: <a href="mailto:lerato@velvoxmarketing.com">lerato@velvoxmarketing.com</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="f-logo">VELV<span>OX</span> MARKETING</div>
+  <div class="f-copy">© 2025 Velvox Marketing. All rights reserved.</div>
+  <div class="f-links">
+    <a href="#how">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#cta">Book a Call</a>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.transform=`translate(${mx-4}px,${my-4}px)`;
+});
+(function animR(){
+  rx+=(mx-rx-16)*0.1;ry+=(my-ry-16)*0.1;
+  ring.style.transform=`translate(${rx}px,${ry}px)`;
+  requestAnimationFrame(animR);
+})();
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// FAQ
+document.querySelectorAll('.fq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const it=q.parentElement,open=it.classList.contains('open');
+    document.querySelectorAll('.fq').forEach(f=>f.classList.remove('open'));
+    if(!open)it.classList.add('open');
+  });
+});
+</script>
+
+</body>
+</html>
